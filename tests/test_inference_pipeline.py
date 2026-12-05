@@ -441,3 +441,21 @@ class TestInferencePipelineTiming:
             log_calls = [str(call) for call in mock_logger.info.call_args_list]
             timing_logs = [c for c in log_calls if "timing" in c.lower() or "ms" in c.lower()]
             assert len(timing_logs) > 0
+
+    def test_timing_reaches_real_loguru_sink(self, pipeline):
+        from loguru import logger
+
+        messages = []
+        sink_id = logger.add(messages.append, format="{message}", level="INFO", catch=False)
+        try:
+            results = pipeline.run_inference([SentimentInput(text="great")])
+        finally:
+            logger.remove(sink_id)
+
+        assert results[0].sentiment == "positive"
+        timing = [message for message in messages if "Inference timing (ms):" in str(message)]
+        assert len(timing) == 1
+        assert timing[0].record["level"].name == "INFO"
+        assert f"[{pipeline.model_name}]" in str(timing[0])
+        assert "batch_size=1" in str(timing[0])
+        assert all(f"{stage}=" in str(timing[0]) for stage in ("preprocess", "predict", "postprocess", "total"))
