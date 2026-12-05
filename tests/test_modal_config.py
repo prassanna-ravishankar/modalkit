@@ -399,6 +399,32 @@ class TestModalConfigurationBehavior:
         # Should not raise any errors when no volumes exist
         config.reload_volumes()
 
+    def test_reload_failure_reaches_real_sink_and_continues(self, basic_settings):
+        from loguru import logger
+
+        config = ModalConfig(basic_settings)
+        failed, healthy = MagicMock(), MagicMock()
+        failed.reload.side_effect = RuntimeError("owned-volume-failure")
+        config._volumes = {"/failed": failed, "/healthy": healthy}
+        messages = []
+        sink_id = logger.add(
+            messages.append, format="{message}", level="DEBUG", catch=False, diagnose=False, backtrace=False
+        )
+        try:
+            config.reload_volumes()  # Existing contract: log failure, then continue without raising.
+        finally:
+            logger.remove(sink_id)
+
+        failed.reload.assert_called_once_with()
+        healthy.reload.assert_called_once_with()
+        errors = [message for message in messages if message.record["level"].name == "ERROR"]
+        assert len(errors) == 1
+        assert "Failed to reload volume at mount point /failed" in str(errors[0])
+        assert "Traceback (most recent call last):" in str(errors[0])
+        assert "RuntimeError: owned-volume-failure" in str(errors[0])
+        assert errors[0].record["exception"].type is RuntimeError
+        assert str(messages[-1]).strip() == "Volume reload completed"
+
 
 class TestModalConfigurationIntegration:
     """Test suite for integration scenarios and edge cases"""
