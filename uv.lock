@@ -1720,15 +1720,15 @@ wheels = [
 
 [[package]]
 name = "pydantic-settings-yaml"
-version = "0.2.0"
+version = "0.2.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pydantic-settings" },
     { name = "pyyaml" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/03/b5/0de91f5e0d23c0301e44029d5f64a32127f89611acc0a11fc55eb2bc90d1/pydantic_settings_yaml-0.2.0.tar.gz", hash = "sha256:ee3c679ecd04ae045de100458387ff92bb54b435807ca8ac0726c141f63b1c8d", size = 7432, upload-time = "2023-07-20T08:36:34.62Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/86/67/7cd819e7ff73e5fbf13851714606aeedecf7d62b48602b6b4f359369afa2/pydantic_settings_yaml-0.2.1.tar.gz", hash = "sha256:f2c1ac1e0edff4597c5d8223df5e07211e70dc1faf7b47b3c757cc3cf2433b38", size = 7722, upload-time = "2026-11-12T14:44:49.435Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/48/a2/87a0b61a3078be07ab04ec574ef6c683c764590ed0d2a50d00cbb23aeae7/pydantic_settings_yaml-0.2.0-py2.py3-none-any.whl", hash = "sha256:e5e3a4866d124cc03bff5cca968455ce658f0382a8287c4b14e5fe91a2d6e2ef", size = 6627, upload-time = "2023-07-20T08:36:33.317Z" },
+    { url = "https://files.pythonhosted.org/packages/5a/ab/df6b49e0c727c88a7582ca4a519bd3c07442a732918c2ef8eb3c93ca5ece/pydantic_settings_yaml-0.2.1-py2.py3-none-any.whl", hash = "sha256:efe62012e4abab0f060dbdd359c889373b7b4ca3b46420761674b70658dd6859", size = 6657, upload-time = "2026-11-12T14:44:48.647Z" },
 ]
 
 [[package]]
